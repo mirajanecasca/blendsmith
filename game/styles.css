@@ -1,0 +1,246 @@
+/* BLENDSMITH — the forge floor. Warm charcoal, amber fire, cream letters.
+   Everything is system fonts and local CSS: no network, no files to fetch. */
+:root {
+  --bg: #17120e;
+  --panel: #241b14;
+  --panel-edge: #3d2f22;
+  --cream: #f6ead3;
+  --muted: #c9b69a;
+  --amber: #f0a832;
+  --amber-deep: #c47f17;
+  --green: #3f9e63;
+  --green-soft: #2c6b45;
+  --near: #d99a2b;
+  --grey: #5d564c;
+  --ink: #241b14;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(900px 500px at 50% -10%, rgba(240, 168, 50, 0.16), transparent 60%),
+    var(--bg);
+}
+
+#app { max-width: 780px; margin: 0 auto; padding: 20px 18px 32px; }
+
+.screen { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+.eyebrow {
+  margin: 6px 0 2px;
+  color: var(--amber);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.wordmark {
+  margin: 2px 0 4px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--cream);
+}
+.wordmark.small { font-size: 44px; }
+.wordmark span { color: var(--amber); }
+
+.tagline { margin: 6px 0 18px; font-size: 19px; line-height: 1.45; color: var(--muted); }
+
+.howto {
+  width: 100%;
+  max-width: 660px;
+  padding: 18px 22px 14px;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 14px;
+}
+.howto h2 { margin: 0 0 10px; font-size: 20px; color: var(--amber); }
+.howto ol { margin: 0 0 10px; padding-left: 22px; font-size: 16px; line-height: 1.55; }
+.howto li { margin-bottom: 8px; }
+.howto li b { color: var(--cream); }
+.example, .scoring { font-size: 15px; line-height: 1.55; color: var(--muted); }
+.example { margin: 10px 0 6px; padding-top: 10px; border-top: 1px solid var(--panel-edge); }
+.answer-word { color: var(--amber); font-size: 17px; letter-spacing: 0.08em; }
+
+.ingredient { font-weight: 700; letter-spacing: 0.04em; color: var(--cream); }
+.ingredient .dim { color: var(--muted); font-weight: 400; }
+.plus { margin: 0 8px; color: var(--amber); font-weight: 700; }
+
+.swatch { padding: 1px 7px; border-radius: 5px; font-weight: 700; color: #fff; }
+.swatch.hit { background: var(--green); }
+.swatch.near { background: var(--near); color: var(--ink); }
+.swatch.miss { background: var(--grey); }
+
+.big-button {
+  margin-top: 20px;
+  padding: 14px 34px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  background: var(--amber);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.big-button:hover { background: #ffb84d; }
+.big-button:active { transform: translateY(1px); }
+
+.best { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
+.controls { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+
+/* ---- the forge floor (play screen) ---- */
+.topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--panel-edge);
+}
+.brand { font-family: Georgia, serif; font-size: 24px; font-weight: 700; letter-spacing: 0.04em; }
+.brand span { color: var(--amber); }
+.stat { font-size: 14px; color: var(--muted); }
+.stat span { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+.stat b { font-size: 18px; color: var(--cream); }
+
+.commission {
+  width: 100%;
+  margin: 16px 0 4px;
+  padding: 14px 18px 12px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 14px;
+}
+.commission-label { margin: 0 0 4px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); }
+.definition { margin: 0 0 10px; font-family: Georgia, serif; font-size: 22px; font-style: italic; line-height: 1.4; }
+.ingredients { margin: 0; font-size: 16px; }
+.ingredient-chip {
+  display: inline-block;
+  padding: 4px 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: var(--cream);
+  border-radius: 999px;
+}
+.arrow { margin: 0 10px; color: var(--amber); font-weight: 800; }
+.blanks { color: var(--muted); letter-spacing: 0.2em; }
+.blanks .len { font-size: 13px; letter-spacing: 0.02em; }
+
+.grid { margin: 14px 0 4px; display: flex; flex-direction: column; gap: 6px; }
+.row { display: flex; justify-content: center; gap: 6px; }
+.tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 56px;
+  font-size: 30px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--panel);
+  border: 2px solid var(--panel-edge);
+  border-radius: 8px;
+}
+.tile.typed { border-color: var(--amber); }
+.tile.hit { background: var(--green); border-color: var(--green); color: #fff; }
+.tile.near { background: var(--near); border-color: var(--near); color: var(--ink); }
+.tile.miss { background: var(--grey); border-color: var(--grey); color: #ddd5c6; }
+
+.message { min-height: 24px; margin: 8px 0 12px; font-size: 16px; color: var(--muted); }
+
+.keyboard { display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.keyrow { display: flex; gap: 5px; }
+.key {
+  min-width: 40px;
+  height: 48px;
+  padding: 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: #33291e;
+  border: 1px solid var(--panel-edge);
+  border-radius: 7px;
+  cursor: pointer;
+}
+.key:hover { background: #453627; }
+.key.wide { min-width: 64px; font-size: 14px; }
+.key.hit { background: var(--green); border-color: var(--green); color: #fff; }
+.key.near { background: var(--near); border-color: var(--near); color: var(--ink); }
+.key.miss { background: #2b251e; border-color: #2b251e; color: #7a6f5f; }
+
+.play-actions { margin: 14px 0 0; }
+.link-button {
+  margin: 0 8px;
+  padding: 0;
+  font-size: 14px;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 1px dotted var(--muted);
+  cursor: pointer;
+}
+.link-button:hover { color: var(--cream); }
+
+/* ---- the reveal (forged / failed) ---- */
+.reveal {
+  width: 100%;
+  margin-top: 18px;
+  padding: 22px 20px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 14px;
+}
+.reveal h2 { margin: 0 0 6px; font-size: 34px; letter-spacing: 0.06em; color: var(--amber); }
+.forged-word { margin: 4px 0 12px; font-size: 52px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+.kept-letter { color: var(--amber); }
+.recipe { margin: 0 0 8px; font-size: 18px; }
+.recipe-def { margin: 0 0 10px; font-family: Georgia, serif; font-size: 18px; font-style: italic; color: var(--muted); }
+.reveal-note { margin: 0 0 6px; font-size: 15px; color: var(--muted); }
+.points-line { margin: 0; font-size: 18px; }
+
+/* ---- the final screen ---- */
+.rank { margin: 4px 0 2px; font-family: Georgia, serif; font-size: 46px; color: var(--amber); }
+.final-score { margin: 4px 0; font-size: 18px; color: var(--muted); }
+.final-score b { display: block; font-size: 64px; line-height: 1; color: var(--cream); }
+.final-stats { margin: 6px 0 16px; font-size: 15px; color: var(--muted); }
+.done-screen h2 { margin: 0 0 8px; font-size: 18px; color: var(--amber); }
+.done-list { width: 100%; max-width: 660px; margin: 0 0 6px; padding: 0; list-style: none; text-align: left; }
+.done-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--panel-edge);
+  font-size: 15px;
+}
+.done-word { min-width: 130px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cream); }
+.done-recipe { flex: 1; color: var(--muted); }
+.done-points { color: var(--amber); font-weight: 700; white-space: nowrap; }
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .wordmark { font-size: 48px; }
+  .tile { width: 40px; height: 44px; font-size: 24px; }
+  .key { min-width: 30px; height: 42px; font-size: 14px; }
+  .key.wide { min-width: 52px; }
+  .forged-word { font-size: 38px; }
+  .definition { font-size: 19px; }
+}
