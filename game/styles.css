@@ -1,6 +1,7 @@
 /* BLENDSMITH — the forge floor. Warm charcoal, amber fire, cream letters.
    Everything is system fonts and local CSS: no network, no files to fetch. */
 :root {
+  color-scheme: dark;
   --bg: #17120e;
   --panel: #241b14;
   --panel-edge: #3d2f22;
@@ -20,6 +21,7 @@
 html, body {
   margin: 0;
   min-height: 100%;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--cream);
   font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -50,6 +52,7 @@ body {
   font-size: 72px;
   line-height: 1;
   letter-spacing: 0.04em;
+  text-wrap: balance;
   color: var(--cream);
 }
 .wordmark.small { font-size: 44px; }
@@ -94,9 +97,15 @@ body {
   border: 0;
   border-radius: 12px;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 .big-button:hover { background: #ffb84d; }
 .big-button:active { transform: translateY(1px); }
+button:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
 
 .best { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
 .controls { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
@@ -110,11 +119,11 @@ body {
   padding-bottom: 10px;
   border-bottom: 1px solid var(--panel-edge);
 }
-.brand { font-family: Georgia, serif; font-size: 24px; font-weight: 700; letter-spacing: 0.04em; }
+.brand { margin: 0; font-family: Georgia, serif; font-size: 24px; font-weight: 700; letter-spacing: 0.04em; text-wrap: balance; }
 .brand span { color: var(--amber); }
 .stat { font-size: 14px; color: var(--muted); }
 .stat span { display: block; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
-.stat b { font-size: 18px; color: var(--cream); }
+.stat b { font-size: 18px; font-variant-numeric: tabular-nums; color: var(--cream); }
 
 .commission {
   width: 100%;
@@ -177,6 +186,8 @@ body {
   border: 1px solid var(--panel-edge);
   border-radius: 7px;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 .key:hover { background: #453627; }
 .key.wide { min-width: 64px; font-size: 14px; }
@@ -194,6 +205,8 @@ body {
   border: 0;
   border-bottom: 1px dotted var(--muted);
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 .link-button:hover { color: var(--cream); }
 
@@ -206,7 +219,7 @@ body {
   border: 1px solid var(--panel-edge);
   border-radius: 14px;
 }
-.reveal h2 { margin: 0 0 6px; font-size: 34px; letter-spacing: 0.06em; color: var(--amber); }
+.reveal h2 { margin: 0 0 6px; font-size: 34px; letter-spacing: 0.06em; text-wrap: balance; color: var(--amber); }
 .forged-word { margin: 4px 0 12px; font-size: 52px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
 .kept-letter { color: var(--amber); }
 .recipe { margin: 0 0 8px; font-size: 18px; }
@@ -215,9 +228,9 @@ body {
 .points-line { margin: 0; font-size: 18px; }
 
 /* ---- the final screen ---- */
-.rank { margin: 4px 0 2px; font-family: Georgia, serif; font-size: 46px; color: var(--amber); }
+.rank { margin: 4px 0 2px; font-family: Georgia, serif; font-size: 46px; text-wrap: balance; color: var(--amber); }
 .final-score { margin: 4px 0; font-size: 18px; color: var(--muted); }
-.final-score b { display: block; font-size: 64px; line-height: 1; color: var(--cream); }
+.final-score b { display: block; font-size: 64px; font-variant-numeric: tabular-nums; line-height: 1; color: var(--cream); }
 .final-stats { margin: 6px 0 16px; font-size: 15px; color: var(--muted); }
 .done-screen h2 { margin: 0 0 8px; font-size: 18px; color: var(--amber); }
 .done-list { width: 100%; max-width: 660px; margin: 0 0 6px; padding: 0; list-style: none; text-align: left; }
@@ -230,7 +243,7 @@ body {
   font-size: 15px;
 }
 .done-word { min-width: 130px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cream); }
-.done-recipe { flex: 1; color: var(--muted); }
+.done-recipe { flex: 1; min-width: 0; overflow-wrap: break-word; color: var(--muted); }
 .done-points { color: var(--amber); font-weight: 700; white-space: nowrap; }
 
 /* Read aloud, never shown: the status line screen readers announce. */
@@ -238,7 +251,7 @@ body {
 
 @media (max-width: 560px) {
   .wordmark { font-size: 48px; }
-  .tile { width: 40px; height: 44px; font-size: 24px; }
+  .tile { width: 36px; height: 42px; font-size: 22px; }
   .key { min-width: 30px; height: 42px; font-size: 14px; }
   .key.wide { min-width: 52px; }
   .forged-word { font-size: 38px; }

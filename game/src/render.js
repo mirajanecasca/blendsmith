@@ -32,7 +32,7 @@ export function forgedWordHtml(entry) {
 
 function topBarHtml(game) {
   return `<header class="topbar">
-    <div class="brand">BLEND<span>SMITH</span></div>
+    <h1 class="brand">BLEND<span>SMITH</span></h1>
     <div class="stat"><span>Commission</span><b>${game.round + 1} / ${ROUNDS_PER_GAME}</b></div>
     <div class="stat"><span>Score</span><b>${game.score}</b></div>
     <div class="stat"><span>Streak</span><b>${game.streak > 0 ? game.streak + ' in a row' : '—'}</b></div>
@@ -68,7 +68,7 @@ function keyboardHtml(keyState) {
     for (const letter of row) {
       html += `<button class="key ${keyState[letter] ?? ''}" data-key="${letter}">${letter}</button>`;
     }
-    if (row === 'zxcvbnm') html += '<button class="key wide" data-key="Backspace">⌫</button>';
+    if (row === 'zxcvbnm') html += '<button class="key wide" data-key="Backspace" aria-label="Backspace">⌫</button>';
     html += '</div>';
   }
   return `${html}</div>`;
@@ -93,7 +93,7 @@ export function renderTitle(app, best) {
     <h1 class="wordmark">BLEND<span>SMITH</span></h1>
     <p class="tagline">Every new word is forged from two old ones.<br>Guess the blend — and forge it yourself.</p>
     <div class="howto">
-      <h2>How to play</h2>
+      <h2>How to Play</h2>
       <ol>
         <li><b>Read the commission.</b> A customer wants a word for something — and hands you two ingredient words.</li>
         <li><b>Forge the blend.</b> Type the one word the ingredients melt into. You get <b>3 guesses</b> per commission.</li>
@@ -102,7 +102,7 @@ export function renderTitle(app, best) {
       <p class="example">Try it: <span class="ingredient"><b>BR</b><span class="dim">eakfast</span></span><span class="plus">+</span><span class="ingredient"><span class="dim">l</span><b>UNCH</b></span> melts into <b class="answer-word">BRUNCH</b> — a late-morning meal.</p>
       <p class="scoring">First guess <b>100</b> points · second <b>70</b> · third <b>40</b>. Forge on the first try twice in a row and the streak pays a bonus. <b>8 commissions</b> per game.</p>
     </div>
-    <button class="big-button" data-action="start">Start forging</button>
+    <button class="big-button" data-action="start">Start Forging</button>
     <p class="best">${best > 0 ? `Best score so far: <b>${best}</b>` : 'No score yet — the forge is waiting.'}</p>
     <p class="controls">Controls: type letters on your keyboard, <b>Enter</b> to guess, <b>Backspace</b> to erase — or tap the keys below.</p>
   </section>`;
@@ -122,8 +122,8 @@ export function renderPlay(app, game, message) {
     <p class="message" role="status">${message}</p>
     ${keyboardHtml(keyStateFor(game))}
     <p class="play-actions">
-      <button class="link-button" data-action="giveup">Give up — reveal the word</button>
-      <button class="link-button" data-action="howto">How to play</button>
+      <button class="link-button" data-action="giveup">Give Up — Reveal the Word</button>
+      <button class="link-button" data-action="howto">How to Play</button>
       <button class="link-button" data-action="sound">Sound: <span id="sound-state">on</span></button>
     </p>
   </section>`;
@@ -140,7 +140,7 @@ function revealHtml(game, heading, note, pointsLine) {
       <p class="recipe-def">“${entry.def}”</p>
       <p class="reveal-note">${note}</p>
       <p class="points-line">${pointsLine}</p>
-      <button class="big-button" data-action="next">${game.round + 1 >= ROUNDS_PER_GAME ? 'See my final score' : 'Next commission'}</button>
+      <button class="big-button" data-action="next">${game.round + 1 >= ROUNDS_PER_GAME ? 'See My Final Score' : 'Next Commission'}</button>
     </div>
   </section>`;
 }
@@ -180,7 +180,7 @@ export function renderDone(app, game, best) {
     <p class="final-stats">Forged <b>${game.solved} of ${ROUNDS_PER_GAME}</b> words · <b>${game.firstTry}</b> on the first try · best streak <b>${game.bestStreak}</b>${best > 0 ? ` · best ever <b>${best}</b>` : ''}</p>
     <h2>Words forged today</h2>
     <ul class="done-list">${rows}</ul>
-    <button class="big-button" data-action="again">Forge again — new words</button>
+    <button class="big-button" data-action="again">Forge Again — New Words</button>
     <p class="controls">Tip: every blend in this game is a real English word. Play again to meet new ones.</p>
   </section>`;
 }
@@ -189,7 +189,7 @@ export function renderHowTo(app, game) {
   app.innerHTML = `<section class="screen howto-screen">
     <h1 class="wordmark small">BLEND<span>SMITH</span></h1>
     <div class="howto">
-      <h2>How to play</h2>
+      <h2>How to Play</h2>
       <ol>
         <li><b>Read the commission.</b> A customer wants a word for something — and hands you two ingredient words.</li>
         <li><b>Forge the blend.</b> Type the one word the ingredients melt into. You get <b>3 guesses</b> per commission.</li>
@@ -198,6 +198,6 @@ export function renderHowTo(app, game) {
       <p class="example">Try it: <span class="ingredient"><b>BR</b><span class="dim">eakfast</span></span><span class="plus">+</span><span class="ingredient"><span class="dim">l</span><b>UNCH</b></span> melts into <b class="answer-word">BRUNCH</b> — a late-morning meal.</p>
       <p class="scoring">First guess <b>100</b> points · second <b>70</b> · third <b>40</b>. Forge on the first try twice in a row and the streak pays a bonus. <b>8 commissions</b> per game.</p>
     </div>
-    <button class="big-button" data-action="back">Back to the forge</button>
+    <button class="big-button" data-action="back">Back to the Forge</button>
   </section>`;
 }
